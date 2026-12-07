@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YaseenGames.com | متجر الألعاب المجانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060d;--panel:#0d1020;--text:#eaf0ff;--muted:#9aa5c8;--blue:#19c3ff;--purple:#a855f7;--grad:linear-gradient(120deg,var(--blue),var(--purple));color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Tahoma,Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.view{position:relative;z-index:1;display:none}
+.view.on{display:block}
+.zin{animation:zin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zin{from{opacity:0;transform:scale(.88);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.rise{opacity:0;transform:translateY(24px);animation:rise .8s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 40%,#0a0f2a 0,#000 70%);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;transition:transform 1s ease,opacity 1s ease}
+#intro.on{display:flex}
+#intro.leave{transform:scale(2.2);opacity:0;pointer-events:none}
+#intro h1{font-size:clamp(2.2rem,8vw,5.6rem);font-weight:900;line-height:1.2;margin:0 0 18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(168,85,247,.55));animation:rise 1.2s .2s ease forwards;opacity:0}
+#intro p{font-size:clamp(1.1rem,3.5vw,1.8rem);color:var(--muted);margin:0 0 30px;animation:rise 1s .9s ease forwards;opacity:0}
+.sub{font-size:.95rem;color:var(--muted);margin-top:18px;animation:rise 1s 1.6s ease forwards;opacity:0}
+.btn{position:relative;display:inline-block;border:0;cursor:pointer;font:800 1.2rem Cairo,Tahoma,sans-serif;color:#fff;background:var(--grad);padding:16px 44px;border-radius:999px;text-decoration:none;box-shadow:0 0 24px rgba(25,195,255,.5),0 0 48px rgba(168,85,247,.35);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+@keyframes shine{to{left:140%}}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 36px rgba(25,195,255,.8),0 0 70px rgba(168,85,247,.6)}
+.btn.big{font-size:1.5rem;padding:20px 56px}
+.btn.ghost{background:transparent;border:1px solid var(--muted);box-shadow:none}
+.btn.ghost::after{display:none}
+#intro .btn{animation:rise 1s 1.3s ease forwards,pulse 2.4s 2.4s infinite;opacity:0}
+@keyframes pulse{50%{box-shadow:0 0 44px rgba(25,195,255,.9),0 0 90px rgba(168,85,247,.7)}}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(5,6,13,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,85,247,.25)}
+.logo{font-weight:900;font-size:1.4rem;color:#fff;text-decoration:none;text-shadow:0 0 14px var(--blue)}
+.logo b{color:var(--purple)}
+nav a.l{color:var(--muted);text-decoration:none;font-weight:600}
+nav a.l:hover{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 5vw 60px}
+h2.t{font-size:clamp(2rem,6vw,3.8rem);font-weight:900;margin:10px 0 8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin:0 0 34px;font-size:1.1rem}
+/* card */
+.card{--rx:0deg;--ry:0deg;display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--panel);border:1px solid rgba(168,85,247,.35);border-radius:24px;overflow:hidden;cursor:pointer;text-align:start;color:inherit;width:100%;font-family:inherit;padding:0;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s,box-shadow .3s,border-color .3s}
+.card:hover,.card:focus-visible{border-color:var(--blue);box-shadow:0 0 40px rgba(25,195,255,.35),0 0 80px rgba(168,85,247,.25);outline:0}
+.art{min-height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#1b3cff,transparent 55%),radial-gradient(circle at 75% 70%,#a855f7,transparent 55%),#0a0d22;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .art img{transform:scale(1.07)}
+.word{font-weight:900;font-size:clamp(2.6rem,9vw,4.8rem);letter-spacing:.08em;color:#fff;direction:ltr;text-shadow:0 0 20px var(--blue),0 0 40px var(--purple);transform:rotate(-6deg)}
+.info{padding:30px}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;padding:4px 14px;border-radius:99px;background:rgba(25,195,255,.15);color:var(--blue);margin:0 0 4px 6px}
+.info h3{font-size:2.2rem;margin:12px 0 6px;font-weight:900}
+.info p{color:var(--muted);line-height:1.9;margin:0 0 14px}
+.stars{color:#ffc83d;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.meta span{background:#151a33;border-radius:10px;padding:6px 12px;font-size:.88rem;color:var(--muted)}
+.go{font-weight:800;color:var(--blue)}
+/* detail */
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:30px}
+.hero .art{width:min(100%,300px);min-height:200px;border-radius:20px;border:1px solid rgba(168,85,247,.4);flex:none}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:0;font-weight:900;direction:ltr;text-shadow:0 0 22px var(--purple)}
+.box{background:var(--panel);border:1px solid rgba(25,195,255,.2);border-radius:18px;padding:24px;margin-bottom:20px}
+.box h3{margin:0 0 12px;font-size:1.5rem;color:var(--blue)}
+.box p,.box li{line-height:2;color:#cfd8f5}
+.box ul{padding-inline-start:22px;margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.shot{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.1);transition:transform .3s}
+.shot:hover{transform:scale(1.04)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot:nth-child(1){background:linear-gradient(135deg,#0b3bff,#19c3ff)}
+.shot:nth-child(2){background:linear-gradient(135deg,#6a11cb,#a855f7)}
+.shot:nth-child(3){background:linear-gradient(135deg,#ff2d95,#7b2ff7)}
+.cta{text-align:center;padding:30px 0 10px}
+.warn{color:#ffc83d;font-size:.95rem;margin-top:14px}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:.85rem;padding:30px 5vw 40px;border-top:1px solid rgba(168,85,247,.2);line-height:1.9}
+/* modal */
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--purple);border-radius:20px;max-width:480px;width:100%;padding:28px;text-align:center;animation:zin .4s both;box-shadow:0 0 50px rgba(168,85,247,.4)}
+.dlg h3{margin:0 0 10px;font-size:1.6rem;color:#ffc83d}
+.dlg p{color:#cfd8f5;line-height:1.9;margin:0 0 18px}
+.dlg .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dlg a.o{display:block;margin-top:14px;color:var(--blue)}
+@media(max-width:760px){.card{grid-template-columns:1fr}.art{min-height:220px}.btn.big{font-size:1.2rem;padding:16px 34px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<section id="intro" aria-label="شاشة البداية">
+ <div>
+  <h1>اكتشف الألعاب المجانية بضغطة زر!</h1>
+  <p>مرحبًا بك في Yaseen Games.</p>
+  <button class="btn big" id="start" type="button">ابدأ الآن</button>
+  <div class="sub">YaseenGames.com</div>
+ </div>
+</section>
+
+<div id="home" class="view">
+ <nav><a class="logo" href="#home">Yaseen<b>Games</b></a><a class="l" href="#roblox">Roblox</a></nav>
+ <div class="wrap">
+  <h2 class="t rise">اكتشف عالم الألعاب!</h2>
+  <p class="lead rise" style="animation-delay:.15s">ألعاب مجانية مختارة. نضيف المزيد قريبًا.</p>
+  <button class="card rise" id="card" type="button" style="animation-delay:.3s" aria-label="افتح صفحة Roblox">
+   <div class="art"><span class="word">ROBLOX</span><img data-img="hero" alt="" hidden></div>
+   <div class="info">
+    <span class="tag">منصة ألعاب</span><span class="tag">متعددة اللاعبين</span>
+    <h3>Roblox</h3>
+    <p>منصة ضخمة تضم ملايين العوالم والألعاب التي ينشئها المطورون واللاعبون أنفسهم، ويمكنك اللعب مع أصدقائك من أي مكان.</p>
+    <div class="meta"><span class="stars">★ 4.4 تقريبًا (متجر Google Play)</span><span>مجانية مع مشتريات داخل اللعبة</span><span>ويندوز · ماك · iOS · أندرويد · Xbox</span></div>
+    <span class="go">عرض التفاصيل ←</span>
+   </div>
+  </button>
+ </div>
+</div>
+
+<div id="detail" class="view">
+ <nav><a class="logo" href="#home">Yaseen<b>Games</b></a><a class="l" href="#home">→ الرئيسية</a></nav>
+ <div class="wrap">
+  <div class="hero rise">
+   <div class="art"><span class="word" style="font-size:2.6rem">ROBLOX</span><img data-img="logo" alt="شعار Roblox" hidden></div>
+   <div><span class="tag">منصة ألعاب</span><h1>Roblox</h1><div class="stars">★ 4.4 تقريبًا · تقييم المتجر قد يتغير</div></div>
+  </div>
+  <div class="box rise" style="animation-delay:.1s"><h3>نبذة تعريفية</h3><p>Roblox منصة ألعاب عالمية تأسست عام 2004 وأُطلقت رسميًا عام 2006 من شركة Roblox Corporation. تتيح للمستخدمين اللعب في عوالم ثلاثية الأبعاد بُنيت بواسطة مجتمع من المطورين، ويمكن لأي شخص تصميم لعبته ونشرها عبر Roblox Studio.</p></div>
+  <div class="box rise" style="animation-delay:.2s"><h3>صور من اللعبة</h3><div class="shots"><div class="shot"><img data-img="s0" alt="" hidden>لقطة 1</div><div class="shot"><img data-img="s1" alt="" hidden>لقطة 2</div><div class="shot"><img data-img="s2" alt="" hidden>لقطة 3</div></div></div>
+  <div class="box rise" style="animation-delay:.3s"><h3>طريقة اللعب</h3><p>تنشئ حسابًا وتصمم شخصيتك، ثم تختار أي تجربة من آلاف التجارب: ألعاب مغامرات وسباقات وتقمّص أدوار ومحاكاة وغيرها. اللعب جماعي عبر الإنترنت ويدعم الدردشة والأصدقاء.</p></div>
+  <div class="box rise" style="animation-delay:.4s"><h3>المميزات</h3><ul><li>ملايين التجارب والعوالم المتجددة</li><li>تخصيص الشخصية والأزياء</li><li>أدوات Roblox Studio لصناعة الألعاب</li><li>لعب جماعي مع الأصدقاء</li><li>تشغيل على عدة منصات بحساب واحد</li></ul></div>
+  <div class="box rise" style="animation-delay:.5s"><h3>الأنظمة والمتطلبات</h3><ul><li>الأنظمة المدعومة: ويندوز، ماك، iOS، أندرويد، Xbox، PlayStation، Meta Quest</li><li>حجم التطبيق: يختلف حسب الجهاز والإصدار، راجع صفحة المتجر الرسمية.</li><li>المتطلبات الدقيقة: غير مثبتة هنا، وتجدها دائمًا محدّثة عند Roblox الرسمي.</li></ul></div>
+  <div class="cta"><button class="btn big" id="dl" type="button">تحميل الآن ببلاش</button><div class="warn">⚠ الزر يفتح موقعًا خارجيًا غير رسمي. التحميل الرسمي متاح من roblox.com</div></div>
+ </div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="dlg">
+  <h3 id="mt">أنت تغادر YaseenGames</h3>
+  <p>الرابط التالي يفتح موقعًا خارجيًا <b>غير رسمي</b> وليس تابعًا لشركة Roblox، ولم نتحقق من محتواه. حمّل الملفات على مسؤوليتك الخاصة، ويفضّل استخدام المصدر الرسمي.</p>
+  <div class="row">
+   <a class="btn" id="go" href="https://liteapks.com/roblox.html" target="_blank" rel="noopener noreferrer nofollow">متابعة إلى الموقع الخارجي</a>
+   <button class="btn ghost" id="cancel" type="button">إلغاء</button>
+  </div>
+  <a class="o" href="https://www.roblox.com/download" target="_blank" rel="noopener noreferrer">التحميل الرسمي من Roblox ↗</a>
+ </div>
+</div>
+
+<footer>YaseenGames.com موقع مستقل وغير تابع لشركة Roblox Corporation. Roblox وشعارها علامات تجارية تخص أصحابها.<br>© 2026 Yaseen Games</footer>
+
+<script>
+// ضع هنا روابط الصور الرسمية/المرخصة (من صفحة Roblox الرسمية للصحافة) وستظهر تلقائيًا
+var IMG={hero:"",logo:"",s0:"",s1:"",s2:""};
+document.querySelectorAll("img[data-img]").forEach(function(im){var u=IMG[im.dataset.img];if(u){im.src=u;im.hidden=false;im.onerror=function(){im.hidden=true}}});
+
+var $=function(i){return document.getElementById(i)},intro=$("intro"),seen=false;
+try{seen=sessionStorage.getItem("yg")==="1"}catch(e){}
+function mark(){seen=true;try{sessionStorage.setItem("yg","1")}catch(e){}}
+function show(id){["home","detail"].forEach(function(v){$(v).classList.remove("on","zin")});var el=$(id);el.classList.add("on");void el.offsetWidth;el.classList.add("zin");window.scrollTo(0,0)}
+function route(){
+ var h=location.hash.replace("#","");
+ if(!seen&&h!=="roblox"){intro.classList.add("on");return}
+ intro.classList.remove("on");
+ show(h==="roblox"?"detail":"home");
+}
+$("start").onclick=function(){mark();intro.classList.add("leave");setTimeout(function(){intro.classList.remove("on","leave");if(location.hash==="#roblox"){route()}else{location.hash="home";route()}},900)};
+$("card").onclick=function(){location.hash="roblox"};
+window.addEventListener("hashchange",function(){if(seen)route()});
+$("dl").onclick=function(){$("modal").classList.add("on");$("go").focus()};
+$("cancel").onclick=function(){$("modal").classList.remove("on")};
+$("modal").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("modal").classList.remove("on")});
+$("go").addEventListener("click",function(){setTimeout(function(){$("modal").classList.remove("on")},300)});
+// تأثير ميلان البطاقة
+var c=$("card");
+c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(x*-6)+"deg");c.style.setProperty("--rx",(y*-6)+"deg")});
+c.addEventListener("mouseleave",function(){c.style.setProperty("--ry","0deg");c.style.setProperty("--rx","0deg")});
+// خلفية الجسيمات
+(function(){var cv=$("bg"),x=cv.getContext("2d"),W,H,P=[],n;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;n=Math.min(70,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,c:Math.random()<.5?"25,195,255":"168,85,247"})}
+ size();addEventListener("resize",size);
+ function f(){x.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   x.fillStyle="rgba("+p.c+",.9)";x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill();
+   for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle="rgba("+p.c+","+(.25*(1-d/130))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+  requestAnimationFrame(f)}
+ f()})();
+route();
+</script>
+</body>
+</html>
